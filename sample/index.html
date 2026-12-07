@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="Take a little brain break with Brightside, a friendly three-level trivia game.">
+  <title>Brightside — little quiz, big brain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="site-header">
+      <a class="wordmark" href="#home" aria-label="Brightside home"><span class="brand-mark" aria-hidden="true">b.</span> brightside</a>
+      <span class="header-note"><span class="live-dot"></span> a little brain break</span>
+    </header>
+
+    <section class="screen welcome-screen" data-screen="welcome" aria-labelledby="welcome-title">
+      <div class="welcome-copy">
+        <p class="eyebrow"><span class="sparkle" aria-hidden="true">✳</span> YOUR FIVE-MINUTE BRAIN BREAK</p>
+        <h1 id="welcome-title">A little quiz.<br>A <span class="serif-accent">big bright</span> brain.</h1>
+        <p class="welcome-text">Four questions, three curious worlds, absolutely no pressure. How many little lightbulb moments can you collect?</p>
+        <button class="button button-primary start-button" type="button" data-action="start">Let’s play <span aria-hidden="true">↗</span></button>
+        <p class="keyboard-note"><kbd>1</kbd>–<kbd>4</kbd> choose &nbsp;·&nbsp; <kbd>Enter</kbd> continue</p>
+      </div>
+      <div class="welcome-art" aria-hidden="true">
+        <span class="art-note note-top">GOOD THINGS HAPPEN WHEN YOU’RE CURIOUS</span>
+        <div class="sunburst"><div class="sunburst-inner"><span class="sun-face">✷</span><span class="sun-caption">you’ve<br>got this!</span></div></div>
+        <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+        <span class="floating-star star-one">✳</span><span class="floating-star star-two">✦</span><span class="floating-star star-three">·</span>
+        <span class="art-note note-bottom">EST. JUST NOW &nbsp;·&nbsp; BEST PLAYED WITH CURIOSITY</span>
+      </div>
+      <div class="welcome-footer"><span>THREE LEVELS</span><span>TWELVE QUESTIONS</span><span>ONE VERY GOOD TIME</span></div>
+    </section>
+
+    <section class="screen game-screen" data-screen="game" aria-labelledby="level-name" hidden>
+      <div class="game-topline"><span class="level-label" id="level-name"></span><span class="question-label" id="question-label"></span></div>
+      <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><span class="progress-fill"></span></div>
+      <div class="score-strip" aria-live="polite"><span>✨ &nbsp;<strong id="score-value">0</strong> points</span><span class="strip-divider"></span><span>🔥 &nbsp;<strong id="streak-value">0</strong> streak</span><span class="strip-spacer"></span><span id="level-counter"></span></div>
+      <div class="question-card" id="question-card">
+        <p class="question-kicker" id="question-kicker"></p>
+        <h1 class="question-title" id="question-title"></h1>
+        <div class="answer-list" id="answer-list" role="group" aria-labelledby="question-title"></div>
+        <div class="feedback" id="feedback" aria-live="polite" hidden></div>
+        <button class="button button-primary continue-button" id="continue-button" data-action="continue" type="button" hidden></button>
+      </div>
+      <p class="game-keyboard-note"><kbd>1</kbd>–<kbd>4</kbd> pick an answer <span>·</span> <kbd>Enter</kbd> continue</p>
+    </section>
+
+    <section class="screen interstitial-screen" data-screen="level" aria-labelledby="level-complete-title" hidden>
+      <div class="interstitial-decoration" aria-hidden="true">✳</div>
+      <p class="eyebrow"><span class="sparkle">✦</span> NICE LITTLE MILESTONE</p>
+      <h1 id="level-complete-title">Level complete!</h1>
+      <p class="interstitial-subtitle" id="level-complete-copy"></p>
+      <div class="milestone-score"><span class="milestone-number" id="level-score"></span><span class="milestone-caption">POINTS SO FAR</span></div>
+      <button class="button button-primary" id="next-level-button" type="button" data-action="next-level"></button>
+      <p class="keyboard-note"><kbd>Enter</kbd> to keep going</p>
+    </section>
+
+    <section class="screen results-screen" data-screen="results" aria-labelledby="results-title" hidden>
+      <div class="interstitial-decoration result-decoration" aria-hidden="true">✷</div>
+      <p class="eyebrow"><span class="sparkle">✳</span> AND JUST LIKE THAT...</p>
+      <h1 id="results-title">You did it!</h1>
+      <p class="interstitial-subtitle" id="results-message"></p>
+      <div class="results-board"><span class="results-label">YOUR BRIGHT SCORE</span><span class="results-number" id="total-score"></span><span class="results-detail" id="results-detail"></span></div>
+      <button class="button button-primary" type="button" data-action="start">One more round <span aria-hidden="true">↗</span></button>
+      <p class="keyboard-note">The best kind of smart is staying curious.</p>
+    </section>
+
+    <footer class="site-footer"><span>MADE FOR CURIOUS MINDS <span class="footer-star">✳</span></span><span>NO WRONG REASONS TO TAKE A GUESS</span></footer>
+  </main>
+</body>
+</html>
