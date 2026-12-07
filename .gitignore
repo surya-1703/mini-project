@@ -1,8 +1,0 @@
-.env
-.env.*
-!.env.example
-node_modules/
-.netlify/
-data/*.sqlite
-data/*.sqlite-shm
-data/*.sqlite-wal
